@@ -1,3 +1,8 @@
 return {
-	{ "nvim-treesitter/nvim-treesitter", branch = "master", build = ":TSUpdate", event = { "BufReadPost", "BufNewFile" } },
+	{
+		"nvim-treesitter/nvim-treesitter",
+		lazy = false,
+		branch = "main",
+		build = ":TSUpdate",
+	},
 }
