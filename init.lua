@@ -54,7 +54,7 @@ require("lazy").setup("plugins", {
 	headless = {},
 	install = {},
 	local_spec = false,
-	lockfile = "lazy-lock.json",
+	lockfile = vim.fn.stdpath("config") .. "lazy-lock.json",
 	pkg = {},
 	profiling = {},
 	readme = {},
