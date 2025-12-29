@@ -2,6 +2,7 @@ return {
 	{
 		"hrsh7th/cmp-nvim-lsp",
 		event = "VeryLazy",
+		lazy = true,
 	},
 	{
 		"windwp/nvim-autopairs",
@@ -11,6 +12,7 @@ return {
 	},
 	{
 		"neovim/nvim-lspconfig",
+		event = { "BufReadPre", "BufNewFile" },
 		config = function()
 			require("lspconfig")
 			local servers = { "basedpyright", "jdtls", "rust_analyzer", "emmylua_ls", "clangd", "html", "ts_ls" }

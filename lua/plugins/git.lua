@@ -1,11 +1,13 @@
 return {
 	{
 		"lewis6991/gitsigns.nvim",
-		event = "BufReadPre",
+		cond = vim.fn.isdirectory(".git") == 1,
+		lazy = true,
 	},
 	{
 		"f-person/git-blame.nvim",
-		event = "VeryLazy",
+		cond = vim.fn.isdirectory(".git") == 1,
+		lazy = true,
 		config = function()
 			require("gitblame").setup({
 				enabled = true,
