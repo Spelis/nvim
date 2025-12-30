@@ -23,12 +23,28 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
--- `change_detection`, `checker`, `debug`, `defaults`, `dev`, `diff`, `git`, `headless`, `install`, `local_spec`, `lockfile`, `pkg`, `profiling`, `readme`, `rocks`, `root`, `spec`, `state`
 require("lazy").setup("plugins", {
 	ui = {
 		border = "",
 		pills = true,
 		title = "Lazy",
+		icons = {
+			cmd = "[cmd]",
+			config = "[cfg]",
+			event = "[evt]",
+			ft = "[ft]",
+			init = "[init]",
+			import = "[imp]",
+			keys = "[key]",
+			lazy = "",
+			loaded = "[*]",
+			not_loaded = "[ ]",
+			plugin = "[plug]",
+			runtime = "[rt]",
+			source = "[src]",
+			start = "[start]",
+			task = "[task]",
+		},
 	},
 	performance = {
 		rtp = {

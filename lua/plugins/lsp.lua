@@ -1,7 +1,6 @@
 return {
 	{
 		"hrsh7th/cmp-nvim-lsp",
-		event = "VeryLazy",
 		lazy = true,
 	},
 	{
@@ -43,6 +42,7 @@ return {
 		event = "InsertEnter",
 		dependencies = {
 			"saadparwaiz1/cmp_luasnip",
+			"hrsh7th/cmp-nvim-lsp",
 		},
 		config = function()
 			local cmp = require("cmp")

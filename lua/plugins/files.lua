@@ -12,7 +12,6 @@ return {
 			},
 			delete_to_trash = false,
 		},
-		dependencies = { "nvim-tree/nvim-web-devicons" },
 		cmd = "Oil",
 		keys = {
 			{ "<leader>fo", "<cmd>Oil<CR>", desc = "Open File" },

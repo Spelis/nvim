@@ -1,13 +1,11 @@
 return {
 	{
 		"lewis6991/gitsigns.nvim",
-		cond = vim.fn.isdirectory(".git") == 1,
-		lazy = true,
+		event = "BufReadPre",
 	},
 	{
 		"f-person/git-blame.nvim",
-		cond = vim.fn.isdirectory(".git") == 1,
-		lazy = true,
+		event = { "BufReadPost", "BufNewFile" },
 		config = function()
 			require("gitblame").setup({
 				enabled = true,
@@ -23,8 +21,11 @@ return {
 	},
 	{
 		"NeogitOrg/neogit",
-		event = "VeryLazy",
 		cmd = "Neogit",
-		dependencies = { "nvim-lua/plenary.nvim" },
+		lazy = true,
+		keys = {
+			{ "<leader>g", "<cmd>Neogit<CR>" },
+		},
+		dependencies = { { "nvim-lua/plenary.nvim", lazy = true } },
 	},
 }

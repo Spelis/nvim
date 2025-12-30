@@ -1,8 +1,8 @@
 return {
 	{
 		"folke/which-key.nvim",
-		keys = "<leader>", -- load when leader is pressed
-		event = "VeryLazy",
+		lazy = true,
+		event = "VeryLazy", -- i wanted to lazy load it more but honestly couldn't find a way.
 		config = function()
 			local wk = require("which-key")
 			wk.setup({ delay = 0 })
