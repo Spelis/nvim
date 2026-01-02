@@ -1,10 +1,9 @@
-local vim = vim -- Makes the LSP shut the fuck up.
+vim.g.start_time = vim.loop.hrtime()
+
 vim.g.mapleader = " "
 vim.g.maplocalleader = ","
 
 vim.deprecate = function() end -- Hide deprecation warnings, they're annoying as fuck.
-vim.g.loaded_netrw = 1
-vim.g.loaded_netrwPlugin = 1
 
 -- Bootstrap Lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
@@ -60,7 +59,7 @@ require("lazy").setup("plugins", {
 			},
 		},
 	},
-	change_detection = {},
+	change_detection = { enabled = false },
 	checker = { enabled = false },
 	debug = false,
 	defaults = {},
@@ -98,18 +97,14 @@ vim.o.shortmess = "tToOCFIs"
 vim.opt.signcolumn = "yes" -- Forces the bar left of the line number to always be visible. Houses git status and diagnostics
 vim.cmd([[set clipboard+=unnamedplus]]) -- Use system clipboard when yanking and stuff.
 vim.api.nvim_set_hl(0, "MsgArea", { bg = "#282828" }) -- Set commandline background
-vim.cmd([[colorscheme gruvbox]])
+vim.cmd([[colorscheme tairiki]])
 vim.opt.title = true
 vim.opt.titlestring = "Neovim - %t : %<%{getcwd()}"
 
 if vim.g.neovide then
-	vim.g.neovide_title_background_color = "#11111b" -- windows only
 	vim.g.neovide_refresh_rate = 165
-	vim.o.guifont = "JetBrainsMono Nerd Font:h11"
+	vim.o.guifont = "DepartureMono Nerd Font:h7"
 	vim.g.neovide_cursor_smooth_blink = true
 	vim.g.neovide_cursor_vfx_mode = "pixiedust"
 	vim.g.neovide_cursor_vfx_particle_density = 10
-	vim.g.neovide_floating_corner_radius = 10.0
-	vim.g.neovide_floating_blur_amount_x = 8.0
-	vim.g.neovide_floating_blur_amount_y = 8.0
 end

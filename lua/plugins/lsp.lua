@@ -35,6 +35,10 @@ return {
 					preloadFileSize = 1000,
 				},
 			})
+			vim.lsp.config("jdtls", {
+				capabilities = capabilities,
+				cmd = { "jdtls" },
+			})
 		end,
 	},
 	{

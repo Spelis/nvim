@@ -1,6 +1,6 @@
 return {
 	{
-		"ellisonleao/gruvbox.nvim",
+		"deparr/tairiki.nvim",
 		lazy = false,
 		opts = {},
 	},
