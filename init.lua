@@ -102,7 +102,7 @@ vim.opt.title = true
 vim.opt.titlestring = "Neovim - %t : %<%{getcwd()}"
 
 vim.api.nvim_create_autocmd("FileType", {
-	pattern = "c",
+	pattern = "*",
 	callback = function()
 		vim.opt_local.formatoptions:remove({ "c", "r", "o" }) -- holy fucking shit i hate having these enabled
 	end,
