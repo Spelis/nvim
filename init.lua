@@ -101,10 +101,9 @@ vim.cmd([[colorscheme tairiki]])
 vim.opt.title = true
 vim.opt.titlestring = "Neovim - %t : %<%{getcwd()}"
 
-if vim.g.neovide then
-	vim.g.neovide_refresh_rate = 165
-	vim.o.guifont = "DepartureMono Nerd Font:h7"
-	vim.g.neovide_cursor_smooth_blink = true
-	vim.g.neovide_cursor_vfx_mode = "pixiedust"
-	vim.g.neovide_cursor_vfx_particle_density = 10
-end
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "c",
+	callback = function()
+		vim.opt_local.formatoptions:remove({ "c", "r", "o" }) -- holy fucking shit i hate having these enabled
+	end,
+})
