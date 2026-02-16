@@ -97,7 +97,7 @@ vim.o.shortmess = "tToOCFIs"
 vim.opt.signcolumn = "yes" -- Forces the bar left of the line number to always be visible. Houses git status and diagnostics
 vim.cmd([[set clipboard+=unnamedplus]]) -- Use system clipboard when yanking and stuff.
 vim.api.nvim_set_hl(0, "MsgArea", { bg = "#282828" }) -- Set commandline background
-vim.cmd([[colorscheme tairiki]])
+vim.cmd([[colorscheme tokyonight-night]])
 vim.opt.title = true
 vim.opt.titlestring = "Neovim - %t : %<%{getcwd()}"
 

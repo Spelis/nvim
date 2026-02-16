@@ -11,6 +11,7 @@ return {
 			wk.add({
 				{ "<leader>f", group = "Find" },
 				{ "<leader>b", group = "Buffers" },
+				{ "<leader>d", group = "Debug" },
 			})
 
 			km("n", "<Esc>", "<cmd>noh<CR>", { desc = "No highlight" })

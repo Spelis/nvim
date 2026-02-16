@@ -4,8 +4,8 @@ return {
 		event = "VeryLazy",
 		opts = {
 			options = {
-				component_separators = { left = "|", right = "|" },
-				section_separators = { left = nil, right = nil },
+				component_separators = "|",
+				section_separators = "",
 				globalstatus = false,
 			},
 			sections = {
@@ -28,8 +28,13 @@ return {
 					},
 				},
 				lualine_b = {
-					"location",
-					"progress",
+					{
+						"branch",
+						on_click = function()
+							vim.cmd("Neogit branch")
+						end,
+					},
+					{ "location" },
 				},
 				lualine_c = {
 					{
@@ -43,11 +48,19 @@ return {
 							unnamed = "Unnamed",
 							newfile = "+",
 						},
+						on_click = function()
+							vim.cmd("Oil")
+						end,
 					},
 				},
-				lualine_x = { "filetype" },
-				lualine_y = { "branch", "diff" },
-				lualine_z = { "diagnostics" },
+				lualine_x = { { "filetype" } },
+				lualine_y = { {
+					"diff",
+					on_click = function()
+						vim.cmd("Neogit diff")
+					end,
+				} },
+				lualine_z = { { "diagnostics" } },
 			},
 			inactive_sections = {
 				lualine_a = {},

@@ -1,43 +1,38 @@
+vim.api.nvim_create_autocmd({"BufEnter", "CursorHold"}, {
+    callback = function()
+        vim.lsp.codelens.refresh()
+    end,
+})
+
 return {
 	{
-		"hrsh7th/cmp-nvim-lsp",
-		lazy = true,
-	},
-	{
 		"windwp/nvim-autopairs",
-		lazy = true,
-		config = true,
 		event = "InsertEnter",
+		config = true,
 	},
 	{
 		"neovim/nvim-lspconfig",
 		event = { "BufReadPre", "BufNewFile" },
-		config = function()
-			require("lspconfig")
-			local servers = { "basedpyright", "jdtls", "rust_analyzer", "emmylua_ls", "clangd", "html", "ts_ls" }
-			local capabilities = vim.lsp.protocol.make_client_capabilities()
-
-			vim.lsp.enable(servers)
-			vim.lsp.config("*", {
-				capabilities = capabilities,
-			})
-			-- Python
-			vim.lsp.config("basedpyright", {
-				capabilities = capabilities,
-				filetypes = { "python" },
-			})
-			-- Lua
-			vim.lsp.config("emmylua_ls", {
-				capabilities = capabilities,
-				filetypes = { "lua" },
-				workspace = {
-					maxPreload = 100,
-					preloadFileSize = 1000,
+		dependencies = {
+			{
+				"williamboman/mason.nvim",
+				cmd = { "Mason", "MasonInstall", "MasonUpdate" },
+				build = ":MasonUpdate",
+				opts = {},
+			},
+			{
+				"williamboman/mason-lspconfig.nvim",
+				opts = {
+					ensure_installed = {},
+					automatic_installation = false,
 				},
-			})
-			vim.lsp.config("jdtls", {
-				capabilities = capabilities,
-				cmd = { "jdtls" },
+			},
+			"hrsh7th/cmp-nvim-lsp",
+		},
+		config = function()
+			require("mason-lspconfig").setup({
+				ensure_installed = {},
+				automatic_enable = true,
 			})
 		end,
 	},
@@ -55,10 +50,10 @@ return {
 					["<C-e>"] = cmp.mapping.abort(),
 					["<Tab>"] = cmp.mapping.confirm({ select = true }),
 				}),
-				sources = cmp.config.sources({
+				sources = {
 					{ name = "nvim_lsp" },
 					{ name = "path" },
-				}),
+				},
 				window = {
 					completion = cmp.config.window.bordered({ border = "" }),
 					documentation = cmp.config.window.bordered({ border = "" }),
@@ -69,12 +64,12 @@ return {
 				},
 			})
 
-			vim.api.nvim_set_hl(0, "FloatBorder", { fg = "#7c6f64", bg = nil })
+			vim.api.nvim_set_hl(0, "FloatBorder", { fg = "#7c6f64" })
 		end,
 	},
 	{
 		"folke/lazydev.nvim",
-		ft = "lua", -- only load on Lua files
+		ft = "lua",
 		opts = {
 			library = {
 				{ path = "${3rd}/luv/library", words = { "vim%.uv" } },
@@ -84,15 +79,15 @@ return {
 	{
 		"saadparwaiz1/cmp_luasnip",
 		dependencies = { "L3MON4D3/LuaSnip" },
-		event = { "InsertEnter" },
+		event = "InsertEnter",
 	},
 	{
 		"L3MON4D3/LuaSnip",
 		build = "make install_jsregexp",
+		event = "InsertEnter",
 		config = function()
 			require("luasnip.loaders.from_vscode").lazy_load()
 		end,
-		event = { "InsertEnter" },
 	},
 	{
 		"echasnovski/mini.ai",
@@ -102,15 +97,15 @@ return {
 			return {
 				n_lines = 500,
 				custom_textobjects = {
-					o = ai.gen_spec.treesitter({ -- code block
+					o = ai.gen_spec.treesitter({
 						a = { "@block.outer", "@conditional.outer", "@loop.outer" },
 						i = { "@block.inner", "@conditional.inner", "@loop.inner" },
 					}),
-					f = ai.gen_spec.treesitter({ a = "@function.outer", i = "@function.inner" }), -- function
-					c = ai.gen_spec.treesitter({ a = "@class.outer", i = "@class.inner" }), -- class
-					t = { "<([%p%w]-)%f[^<%w][^<>]->.-</%1>", "^<.->().*()</[^/]->$" }, -- tags
-					d = { "%f[%d]%d+" }, -- digits
-					e = { -- Word with case
+					f = ai.gen_spec.treesitter({ a = "@function.outer", i = "@function.inner" }),
+					c = ai.gen_spec.treesitter({ a = "@class.outer", i = "@class.inner" }),
+					t = { "<([%p%w]-)%f[^<%w][^<>]->.-</%1>", "^<.->().*()</[^/]->$" },
+					d = { "%f[%d]%d+" },
+					e = {
 						{
 							"%u[%l%d]+%f[^%l%d]",
 							"%f[%S][%l%d]+%f[^%l%d]",
@@ -119,8 +114,8 @@ return {
 						},
 						"^().*()$",
 					},
-					u = ai.gen_spec.function_call(), -- u for "Usage"
-					U = ai.gen_spec.function_call({ name_pattern = "[%w_]" }), -- without dot in function name
+					u = ai.gen_spec.function_call(),
+					U = ai.gen_spec.function_call({ name_pattern = "[%w_]" }),
 				},
 			}
 		end,

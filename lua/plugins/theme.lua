@@ -1,6 +1,6 @@
 return {
 	{
-		"deparr/tairiki.nvim",
+		"folke/tokyonight.nvim",
 		lazy = false,
 		opts = {},
 	},
