@@ -1,26 +1,26 @@
 return {
-	{
-		"stevearc/oil.nvim",
+    {
+        "stevearc/oil.nvim",
         dependencies = {
             "benomahony/oil-git.nvim",
             "nvim-tree/nvim-web-devicons"
         },
-		opts = {
-			default_file_explorer = true,
-			view_options = {
-				show_hidden = true,
-			},
-			keymaps = {
-				["<C-s>"] = { "<Esc><cmd>w<CR>" },
-				["q"] = { "actions.close", mode = "n" },
-			},
-			delete_to_trash = false,
-		},
-		cmd = "Oil",
-		keys = {
-			{ "<leader>fo", "<cmd>Oil<CR>", desc = "Open File" },
-		},
-	},
+        opts = {
+            default_file_explorer = true,
+            view_options = {
+                show_hidden = true,
+            },
+            keymaps = {
+                ["<C-s>"] = { "<Esc><cmd>w<CR>" },
+                ["q"] = { "actions.close", mode = "n" },
+            },
+            delete_to_trash = false,
+        },
+        cmd = "Oil",
+        keys = {
+            { "<leader>fo", "<cmd>Oil<CR>", desc = "Open File" },
+        },
+    },
     {
         "nvim-tree/nvim-tree.lua",
         dependencies = {
@@ -28,7 +28,7 @@ return {
         },
         lazy = false,
         config = function()
-            require'nvim-tree'.setup()
+            require 'nvim-tree'.setup()
             vim.api.nvim_create_autocmd("BufEnter", {
                 nested = true,
                 callback = function()
@@ -42,7 +42,7 @@ return {
             })
         end,
         keys = {
-            { "<leader>e", "<cmd>NvimTreeToggle<CR>"}
+            { "<leader>e", "<cmd>NvimTreeToggle<CR>" }
         }
     }
 }
