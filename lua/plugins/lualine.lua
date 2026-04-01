@@ -28,12 +28,6 @@ return {
                     },
                 },
                 lualine_b = {
-                    {
-                        "branch",
-                        on_click = function()
-                            vim.cmd("Neogit branch")
-                        end,
-                    },
                     { "location" },
                 },
                 lualine_c = {
@@ -54,12 +48,7 @@ return {
                     },
                 },
                 lualine_x = { { "filetype" } },
-                lualine_y = { {
-                    "diff",
-                    on_click = function()
-                        vim.cmd("Neogit diff")
-                    end,
-                } },
+                lualine_y = {},
                 lualine_z = { { "diagnostics" } },
             },
             inactive_sections = {
