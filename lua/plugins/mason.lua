@@ -1,8 +1,8 @@
 return {
-    {
-        "williamboman/mason.nvim",
-        cmd = { "Mason", "MasonInstall", "MasonUpdate" },
-        build = ":MasonUpdate",
-        opts = {},
-    },
+	{
+		"williamboman/mason.nvim",
+		cmd = { "Mason", "MasonInstall", "MasonUpdate" },
+		build = ":MasonUpdate",
+		opts = {},
+	},
 }
