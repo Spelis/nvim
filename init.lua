@@ -26,6 +26,7 @@ vim.o.softtabstop = 2
 vim.o.expandtab = false
 vim.o.smartindent = true
 vim.opt.clipboard:append("unnamedplus")
+vim.opt.clipboard:append("osc52")
 vim.o.title = true
 vim.o.titlestring = "Neovim - %t : %<%{getcwd()}"
 
