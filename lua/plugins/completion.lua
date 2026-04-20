@@ -28,9 +28,9 @@ return {
 					fields = { "icon", "abbr", "menu", "kind" },
 					format = function(entry, vim_item)
 						local lspkind = require("lspkind")
-						local kind = lspkind.cmp_format({ mode = "symbol_text", maxwidth = 50 })(entry, vim_item)
+						local kind = lspkind.cmp_format({ mode = "symbol", maxwidth = 50 })(entry, vim_item)
 						kind.icon = " " .. (kind.icon or "") .. "  "
-						kind.kind = "   (" .. (kind.kind or "") .. ")"
+						kind.kind = ""
 
 						return kind
 					end,

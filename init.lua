@@ -25,12 +25,17 @@ vim.o.shiftwidth = 2
 vim.o.softtabstop = 2
 vim.o.expandtab = false
 vim.o.smartindent = true
+vim.o.showmode = false
+vim.o.cmdheight = 0
 vim.opt.clipboard:append("unnamedplus")
 vim.o.title = true
 vim.o.titlestring = "Neovim - %t : %<%{getcwd()}"
 
 require("lazy").setup("plugins", { defaults = { lazy = true } })
-vim.cmd.colorscheme("tokyonight")
+
+vim.api.nvim_create_autocmd("UIEnter", {
+	command = "colorscheme tokyonight",
+})
 
 -- Inlay hints, duh.
 vim.lsp.inlay_hint.enable(true)
@@ -38,24 +43,11 @@ vim.keymap.set("n", "<leader>ih", function()
 	vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
 end)
 
--- disable comment continuation
-vim.api.nvim_create_autocmd("FileType", {
-	pattern = "*",
-	callback = function()
-		vim.opt_local.formatoptions:remove({ "c", "r", "o" }) -- holy fucking shit i hate having these enabled
-	end,
-})
+vim.lsp.codelens.enable()
 
--- format file
-vim.api.nvim_create_autocmd("BufWritePre", {
-	pattern = "*",
-	callback = function()
-		vim.lsp.buf.format({ async = false })
-	end,
-})
+require("auspec").setup(require("autocmds.cmdline"))
+require("auspec").setup(require("autocmds.comment"))
+require("auspec").setup(require("autocmds.format"))
+require("auspec").setup(require("autocmds.c_header_fix"))
 
--- Force C header files to be considered C, and not C++
-vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
-	pattern = "*.h",
-	command = "set filetype=c",
-})
+require("keymaps")

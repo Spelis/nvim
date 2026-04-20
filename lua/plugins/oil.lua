@@ -3,7 +3,6 @@ return {
 		"stevearc/oil.nvim",
 		dependencies = {
 			"benomahony/oil-git.nvim",
-			"nvim-tree/nvim-web-devicons",
 		},
 		opts = {
 			default_file_explorer = true,
