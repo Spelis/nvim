@@ -31,11 +31,7 @@ vim.opt.clipboard:append("unnamedplus")
 vim.o.title = true
 vim.o.titlestring = "Neovim - %t : %<%{getcwd()}"
 
-require("lazy").setup("plugins", { defaults = { lazy = true } })
-
-vim.api.nvim_create_autocmd("UIEnter", {
-	command = "colorscheme tokyonight",
-})
+require("lazy").setup("plugins", { defaults = { lazy = true }, change_detection = { enabled = false } })
 
 -- Inlay hints, duh.
 vim.lsp.inlay_hint.enable(true)
@@ -45,9 +41,6 @@ end)
 
 vim.lsp.codelens.enable()
 
-require("auspec").setup(require("autocmds.cmdline"))
-require("auspec").setup(require("autocmds.comment"))
-require("auspec").setup(require("autocmds.format"))
-require("auspec").setup(require("autocmds.c_header_fix"))
+require("auspec").load_dir_modules("autocmds")
 
 require("keymaps")

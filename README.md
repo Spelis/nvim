@@ -1,7 +1,7 @@
 # Spelis/nvim
 
-These are my NeoVim config files.
+These are my Neovim config files.
 
 ## Installation
 
-`git clone https://git.spelis.projnull.eu/spelis/nvim.git ~/.config/nvim`
+`git clone https://git.spelis.li/spelis/nvim.git ~/.config/nvim`
