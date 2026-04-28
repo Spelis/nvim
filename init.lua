@@ -16,6 +16,7 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
+vim.o.scrolloff = 10
 vim.o.number = true
 vim.o.relativenumber = true
 vim.o.cursorline = true

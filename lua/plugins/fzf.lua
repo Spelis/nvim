@@ -23,10 +23,6 @@ return {
 				oldfiles = { previewer = true },
 			},
 		},
-		config = function(_, opts)
-			require("telescope").setup(opts)
-			require("telescope").load_extension("fzf")
-		end,
 		keys = {
 			{ "<leader>ff", "<cmd>Telescope find_files<cr>", desc = "Find Files" },
 			{ "<leader>fb", "<cmd>Telescope buffers<cr>", desc = "Buffers" },
