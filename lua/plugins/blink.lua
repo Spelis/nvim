@@ -1,7 +1,7 @@
 return {
 	{
 		"saghen/blink.cmp",
-		dependencies = { "rafamadriz/friendly-snippets", "LEMON4D3/LuaSnip" },
+		dependencies = { "rafamadriz/friendly-snippets", "L3MON4D3/LuaSnip" },
 		branch = "v1",
 		event = { "InsertEnter", "FileType", "CmdlineEnter" },
 		opts = {
