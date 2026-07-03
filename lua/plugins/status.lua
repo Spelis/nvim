@@ -58,16 +58,6 @@ return {
 			statusline.setup({
 				content = {
 					active = function()
-						-- return table.concat({
-						-- 	mode(),
-						-- 	" | ",
-						-- 	location(),
-						-- 	" | ",
-						-- 	filename(),
-						-- 	"%=",
-						-- 	filetype(),
-						-- })
-
 						local mode_str, mode_hl = mode()
 						return MiniStatusline.combine_groups({
 							{ hl = mode_hl, strings = { mode_str } },

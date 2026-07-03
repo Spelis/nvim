@@ -1,7 +1,7 @@
 return {
 	{
 		"saghen/blink.cmp",
-		dependencies = { "rafamadriz/friendly-snippets", "L3MON4D3/LuaSnip" },
+		dependencies = { "L3MON4D3/LuaSnip" },
 		branch = "v1",
 		event = { "InsertEnter", "FileType", "CmdlineEnter" },
 		opts = {
@@ -9,6 +9,7 @@ return {
 			cmdline = {
 				keymap = {
 					preset = "inherit",
+					["<Right>"] = { "accept", "fallback" },
 					["<Tab>"] = { "show", "select_next", "fallback" },
 					["<S-Tab>"] = { "show", "select_prev", "fallback" },
 				},
@@ -31,7 +32,7 @@ return {
 				},
 				ghost_text = { enabled = true, show_with_menu = true },
 			},
-			-- snippets = { preset = "luasnip" },
+			snippets = { preset = "luasnip" },
 			sources = {
 				default = { "lsp", "path", "snippets", "buffer" },
 			},

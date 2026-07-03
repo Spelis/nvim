@@ -1,1 +1,1 @@
-return { { "folke/tokyonight.nvim", event = "UIEnter", opts = {} } }
+return { { "folke/tokyonight.nvim", event = "UIEnter", opts = false } }
